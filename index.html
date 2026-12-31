@@ -46,7 +46,7 @@ button,input{font:inherit;color:inherit}
 .hero{padding-block:22px 54px;text-align:center}
 .hero h1{font-size:min(11.4vw,136px);white-space:nowrap;line-height:1}
 .hero .sub{margin:12px auto 0;max-width:34em;font-size:clamp(17px,2vw,21px)}
-.show{display:grid;gap:30px;justify-items:center;margin-top:30px}
+.show{display:grid;gap:48px;justify-items:center;margin-top:44px}
 #prev{width:min(270px,70vw)}
 .pic{position:relative}
 .tag{position:absolute;right:-26px;top:-8px;width:146px;padding:10px 12px;background:#fffdf5;color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;transform:rotate(7deg);box-shadow:0 5px 0 #4c040c}
@@ -54,8 +54,9 @@ button,input{font:inherit;color:inherit}
 .step button{width:54px;height:54px;border:0;border-radius:50%;background:var(--white);color:var(--red);font-size:30px;font-weight:800;line-height:1;cursor:pointer}
 .step input{width:104px;height:66px;border:0;background:none;text-align:center;font:900 60px/1 "Sofia Sans Condensed",sans-serif;appearance:textfield;-moz-appearance:textfield}
 .step input::-webkit-inner-spin-button{appearance:none}
+#nmsg{margin:4px auto 0;font-size:15px;max-width:250px}#nmsg:empty{display:none}
 .cap{display:block;font-weight:800;font-size:19px}
-@media(min-width:860px){.hero{padding-block:30px 80px}.show{grid-template-columns:1fr auto 1fr;align-items:center;gap:56px;margin-top:44px}#prev{width:min(420px,48vh)}.show>:first-child{justify-self:end;max-width:270px;text-align:right}.show>:last-child{justify-self:start}.tag{right:-60px;top:6px;font-size:17px;width:170px}}
+@media(min-width:860px){.hero{padding-block:30px 80px}.show{grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(48px,7vw,96px);margin-top:64px}#prev{width:min(420px,48vh)}.show>:first-child{justify-self:end;max-width:270px;text-align:right}.show>:last-child{justify-self:start}.tag{right:-60px;top:6px;font-size:17px;width:170px}}
 @media(max-width:859px){.show>:first-child{display:none}}
 </style>
 <main id="write">
@@ -64,64 +65,52 @@ button,input{font:inherit;color:inherit}
 <div class="pic"><div class="tray" id="prev" aria-hidden="true"></div><div class="tag">Ще паркираш от първия опит. Цяла година.</div></div>
 <div><label class="cap" for="n">На колко парчета да е?</label>
 <div class="step"><button id="less" aria-label="Едно парче по-малко">−</button><input id="n" type="number" inputmode="numeric" min="4" max="40"><button id="more" aria-label="Едно парче повече">+</button></div>
+<p id="nmsg" role="status"></p>
 <button class="btn" id="go" style="margin-top:12px">Напиши късметите</button></div></div></section>
 
 <style>
-.kitchen{background:var(--white);color:var(--ink);padding-top:30px}
-.kitchen h2{font-size:clamp(34px,5vw,54px);text-align:center}
+.kitchen{background:var(--white);color:var(--ink);padding-top:22px}
+.kitchen h2{font-size:clamp(30px,3.4vw,42px);text-align:center}
 .wall{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-items:center;margin-top:10px}
-.oven{display:block;width:min(210px,56vw);aspect-ratio:480/460;grid-column:2}
-.deco{display:none;width:min(270px,24vw);align-self:center}
+.oven{display:block;width:132px;aspect-ratio:480/460;grid-column:2}
+.deco{display:none;width:min(170px,22vw);align-self:center}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}
 .fl.two{animation-duration:.7s}
 @keyframes fl{from{transform:scaleY(.9)}to{transform:scaleY(1.06) skewX(3deg)}}
-#desk{scroll-margin-top:20vh;color:var(--white);border-top:14px solid #a8683a;background:#74401f;background-image:repeating-linear-gradient(0deg,transparent 0 92px,#56290f 92px 96px),repeating-linear-gradient(1.2deg,transparent 0 17px,#6a3819 17px 19px,transparent 19px 41px,#7f4925 41px 43px)}
-.dg2{display:grid;gap:22px;padding-block:24px 0}
-.lab{display:block;font-weight:800;font-size:20px;margin-bottom:8px}
-#new{display:block;width:100%;height:112px;padding:14px 16px;border:0;border-radius:4px;background:#fffdf5;color:var(--ink);font:600 19px/1.4 "Sofia Sans",sans-serif;resize:none;box-shadow:0 6px 0 #4a2410}
+#desk{color:var(--white);border-top:14px solid #a8683a;background:#74401f;background-image:repeating-linear-gradient(0deg,transparent 0 92px,#56290f 92px 96px),repeating-linear-gradient(1.2deg,transparent 0 17px,#6a3819 17px 19px,transparent 19px 41px,#7f4925 41px 43px)}
+.dg2{display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-areas:"bowl form" "rev rev";gap:12px 16px;padding-top:18px;max-width:792px}
+.pot{grid-area:bowl;align-self:center;text-align:center}
+#bowl{display:block;width:100%;aspect-ratio:260/194;overflow:visible;margin-top:12px}
+#sum0{font-size:24px;color:var(--gold);margin-top:10px}
+#sum0 small{display:block;font:600 15px/1.3 "Sofia Sans",sans-serif;color:var(--white)}
+#f{grid-area:form}
+.lab{display:block;font-weight:800;margin-bottom:6px}
+#new{display:block;width:100%;height:92px;padding:11px 13px;border:0;border-radius:4px;background:#fffdf5;color:var(--ink);font:600 17px/1.35 "Sofia Sans",sans-serif;resize:none;box-shadow:0 5px 0 #4a2410}
 #new::placeholder{color:#806a5c;opacity:1}
-#f .btn{width:100%;margin-top:18px}
-.pot{display:flex;align-items:center;gap:16px;margin-top:16px;min-height:124px}
-#bowl{flex:none;width:150px;height:112px;overflow:visible}
-#stat{margin:4px 0 0}
-#sum0{font-size:25px;color:var(--gold)}
+#f .btn{width:100%;margin-top:14px;padding-inline:8px;min-height:48px;line-height:1.2}
+.btn:disabled{opacity:.5;cursor:default}
+#stat{margin:0;grid-column:1/-1;font-size:16px;min-height:1.5em}
+#rev{grid-area:rev;min-height:46px}
 .fly{position:fixed;z-index:5;padding:10px 14px;max-width:280px;background:#fffdf5;color:var(--ink);box-shadow:0 4px 0 #4a2410;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-#list{list-style:none;margin:0 -16px;padding:12px 20px 24px;display:flex;gap:20px;height:212px;overflow-x:auto;scroll-snap-type:x proximity}
-#list li{position:relative;flex:none;width:186px;height:164px;scroll-snap-align:center;padding:16px 14px 12px;background:linear-gradient(225deg,transparent 17px,#fffdf5 0);box-shadow:0 6px 0 #4a2410;color:var(--ink);transform:rotate(var(--a))}
-#list li::before{content:"";position:absolute;right:0;top:0;width:24px;height:24px;background:linear-gradient(45deg,#dcc59c 50%,transparent 0)}
-#list li::after{content:"";position:absolute;left:14px;bottom:13px;width:60px;height:5px;background:repeating-linear-gradient(90deg,var(--red) 0 5px,transparent 0 10px)}
-#list li:focus-within{z-index:1;transform:none}
-#list textarea{display:block;width:100%;height:104px;padding:0 16px 0 0;border:0;background:none;color:inherit;font:800 17px/1.25 "Sofia Sans",sans-serif;resize:none}
-#list button{position:absolute;right:0;bottom:0;width:44px;height:44px;border:0;background:none;color:var(--red);font-size:26px;line-height:1;cursor:pointer}
-#list .new{animation:ld .45s .35s cubic-bezier(.3,1.4,.5,1) backwards}
-@keyframes ld{from{transform:translateY(-50px) rotate(18deg) scale(1.2);opacity:0}}
-#list .ghost{background:none;box-shadow:none;border:2px dashed #d9a566;color:var(--white);display:grid;place-items:center;text-align:center;font-weight:600;width:230px}
-#list .ghost::before,#list .ghost::after{display:none}
-#hid{min-height:212px;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
-#hid p{margin:0;font-weight:600}
-.opt{display:grid;gap:4px;padding-top:12px}
-.chk{display:flex;gap:12px;align-items:center;min-height:52px;cursor:pointer;line-height:1.3}
+.chk{display:flex;gap:12px;margin-top:8px;align-items:center;min-height:46px;cursor:pointer;line-height:1.3}
 .chk input{width:26px;height:26px;accent-color:var(--gold);flex:none;margin:0}
-.chk b{display:block}.chk span span{font-size:15px}
-.bar{position:sticky;bottom:0;margin-top:14px;padding-block:12px max(14px,env(safe-area-inset-bottom));background:#56290f;z-index:2}
-#bake{flex:1 1 220px;min-height:60px;font-size:21px;background:var(--gold)}
-@media(min-width:760px){.kitchen{padding-top:52px}.oven{width:min(400px,42vw)}.deco{display:block}#desk{scroll-margin-top:36vh}
-.dg2{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:44px;padding-top:36px}.right{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:1}
-#new{height:150px;font-size:21px}#bowl{width:190px;height:142px}
-#list{margin:0;padding:12px 14px 20px 10px;height:424px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,44%),1fr));grid-auto-rows:164px;gap:28px 24px;align-content:start;overflow:hidden auto;scroll-snap-type:none;scrollbar-color:#d9a566 transparent}
-#list li{width:auto}#hid{min-height:424px}.opt{grid-template-columns:auto auto;justify-content:center;gap:44px}#bake{flex:0 1 420px}.bar .row{justify-content:center}}
+.chk b{display:block}
+.bar{position:sticky;bottom:0;margin-top:10px;padding-block:10px max(14px,env(safe-area-inset-bottom));background:#56290f;z-index:2}
+#bake{flex:1 1 220px;min-height:54px;font-size:20px;background:var(--gold)}
+@media(min-width:760px){.kitchen{padding-top:32px}.oven{width:236px}.deco{display:block}
+.dg2{grid-template-columns:230px minmax(0,1fr);grid-template-areas:"bowl form" "rev form";gap:12px 48px;padding-top:26px}
+#bowl{width:172px;margin:6px auto 0}#sum0{font-size:28px}#new{height:118px;font-size:19px}
+#bake{flex:0 1 380px}.bar .row{justify-content:center}}
 </style>
 <section class="kitchen" id="kit"><h2>Пещта е запалена</h2>
 <div class="wrap wall"><svg class="deco" viewBox="0 0 270 250" aria-hidden="true"><rect x="10" y="150" width="250" height="16" fill="#a8683a"/><path d="M38 166h14v30zM232 166h-14v30z" fill="#74401f"/><path d="M42 150c-22-28-18-56 4-66V66h36v18c22 10 26 38 4 66z" fill="#b5532f"/><path d="M82 72c30-4 34 40 8 46" fill="none" stroke="#b5532f" stroke-width="9"/><path d="M31 112q8-9 16 0t16 0 16 0 16 0" fill="none" stroke="#ffd04f" stroke-width="6"/><path d="M128 150V96h52v54z" fill="#f0c878"/><path d="M128 114h52v36h-52z" fill="#d98a1f"/><rect x="123" y="84" width="62" height="14" rx="3" fill="#a50f1f"/><path d="M206 150v-42c0-10 8-12 8-20V70h18v18c0 8 8 10 8 20v42z" fill="#7d8f3c"/><rect x="212" y="60" width="22" height="12" fill="#74401f"/></svg>
 <svg class="oven" viewBox="0 0 480 460" aria-hidden="true"><use href="#oven"/></svg>
 <svg class="deco" viewBox="0 0 270 250" aria-hidden="true"><path d="M40 16h190" stroke="#74401f" stroke-width="10" stroke-linecap="round"/><path d="M84 16v190M188 16v170" stroke="#a8683a" stroke-width="4"/><g id="pep"><path d="M84 40c22-8 42 6 46 34-18 0-42-8-46-34z" fill="#c2182b"/><path d="M84 40c-22-8-42 6-46 34 18 0 42-8 46-34z" fill="#a50f1f"/><path d="M78 38q6-10 12 0z" fill="#5f7a2c"/></g><use href="#pep" y="42"/><use href="#pep" y="84"/><use href="#pep" y="126"/><g id="gar"><path d="M188 36c-6 14-26 16-26 34 0 14 12 20 26 20s26-6 26-20c0-18-20-20-26-34z" fill="#fff" stroke="#dcc59c" stroke-width="4"/><path d="M188 44v42M180 58q-6 14 0 28M196 58q6 14 0 28" fill="none" stroke="#dcc59c" stroke-width="3"/></g><use href="#gar" y="52"/><use href="#gar" y="104"/></svg></div>
 <div id="desk"><div class="wrap dg2">
-<div class="right"><form id="f"><label class="lab" for="new">Напиши късмет</label>
-<textarea id="new" maxlength="2000" autocomplete="off" enterkeyhint="done" placeholder="Леля Мария най-после ще издаде рецептата за сармите"></textarea><button class="btn">Пусни в купичката</button></form>
-<div class="pot"><svg id="bowl" viewBox="0 0 260 194" aria-hidden="true"><ellipse cx="130" cy="184" rx="86" ry="9" fill="#4a2410"/><ellipse cx="130" cy="82" rx="118" ry="26" fill="#5a1f10"/><g id="slips"></g><path d="M12 82c0 58 40 100 80 102h76c40-2 80-44 80-102-10 18-60 27-118 27S22 100 12 82z" fill="#b5532f"/><path d="M196 104c30-4 46-12 52-22 0 58-40 100-80 102h-22c34-14 52-44 50-80z" fill="#8f3f22"/><path d="M30 122c14 10 24-6 38 4s26-4 40 4 26-6 40 2 26-8 40 0 22-8 38-14" fill="none" stroke="#ffd04f" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec"><circle cx="66" cy="148" r="6"/><circle cx="104" cy="156" r="6"/><circle cx="144" cy="156" r="6"/><circle cx="184" cy="148" r="6"/></g></svg><div><p class="big" id="sum0"></p><p id="stat" role="status"></p></div></div></div>
-<div class="left"><p class="lab" id="ll" style="margin-top:0">Късметите на масата</p><ul id="list" aria-labelledby="ll"></ul><div id="hid" hidden><p>Скрити са, докато теглите от баницата.</p><button class="btn line" id="peek">Покажи ги</button></div></div></div>
-<div class="wrap opt"><label class="chk"><input type="checkbox" id="coin"><span><b>Сложи пара в едно парче</b><span>Който я намери, е късметлията на годината.</span></span></label>
-<label class="chk"><input type="checkbox" id="tasks"><span><b>Добави предизвикателства</b><span>Например: вдигни тост за човека отляво.</span></span></label></div>
+<div class="pot"><svg id="bowl" viewBox="0 0 260 194" aria-hidden="true"><ellipse cx="130" cy="184" rx="86" ry="9" fill="#4a2410"/><ellipse cx="130" cy="82" rx="118" ry="26" fill="#5a1f10"/><g id="slips"></g><path d="M12 82c0 58 40 100 80 102h76c40-2 80-44 80-102-10 18-60 27-118 27S22 100 12 82z" fill="#b5532f"/><path d="M196 104c30-4 46-12 52-22 0 58-40 100-80 102h-22c34-14 52-44 50-80z" fill="#8f3f22"/><path d="M30 122c14 10 24-6 38 4s26-4 40 4 26-6 40 2 26-8 40 0 22-8 38-14" fill="none" stroke="#ffd04f" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec"><circle cx="66" cy="148" r="6"/><circle cx="104" cy="156" r="6"/><circle cx="144" cy="156" r="6"/><circle cx="184" cy="148" r="6"/></g></svg><p class="big" id="sum0"></p></div>
+<form id="f"><label class="lab" for="new">Напиши късмет</label>
+<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Леля Мария най-после ще издаде рецептата"></textarea><button class="btn" id="put">Сложи късмет в купичката</button><label class="chk"><input type="checkbox" id="coin"><span><b>Сложи пара в едно парче</b></span></label><p id="stat" role="status"></p></form>
+<button class="btn line" id="rev">Прегледай късметите</button></div>
 <div class="bar"><div class="wrap row"><button class="btn" id="bake">Изпечи баницата</button><button class="btn line" id="back">Назад към баницата</button></div></div></div></section>
 </main>
 
@@ -161,9 +150,13 @@ button,input{font:inherit;color:inherit}
 #tray{width:min(calc(100vw - 52px),calc(100svh - 300px),620px);min-width:250px}
 #left{font-size:26px;color:var(--gold)}
 #cs{margin:4px 0 0;min-height:1.5em}
+@media(max-width:374px){#play .row{gap:8px;flex-wrap:nowrap}#play .row .btn{padding-inline:8px;font-size:16px;flex:1 1 auto;white-space:nowrap}}
 #play .row{justify-content:center;margin-top:12px}
 #play .btn{padding-inline:16px}
-@media(min-width:860px){#play{grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:64px;min-height:calc(100vh - 44px);padding-block:24px 40px}#play h1{font-size:66px}#play .hint{font-size:20px;margin-top:14px}#tray{width:min(calc(100vh - 130px),50vw);grid-column:2;grid-row:1/3}#play .top{align-self:end}#play .low{align-self:start}#left{font-size:38px}#play .row{justify-content:flex-start;margin-top:20px}}
+@media(min-width:860px){#play{grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:64px;min-height:calc(100vh - 44px);padding-block:24px 40px}#play h1{font-size:66px}#play .hint{font-size:20px;margin-top:14px}#play{max-width:1500px}#tray{width:min(calc(100vh - 130px),50vw,860px);grid-column:2;grid-row:1/3}#play .top{align-self:end}#play .low{align-self:start}#left{font-size:38px}#play .row{justify-content:flex-start;margin-top:20px}}
+@media(max-height:500px) and (orientation:landscape){.sew{height:18px}
+#play{grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:6px 36px;min-height:calc(100svh - 18px);padding-block:12px 20px}#play .top{align-self:end}#play .low{align-self:start}#play h1{font-size:34px}#play .row{justify-content:flex-start;margin-top:8px;flex-wrap:nowrap;gap:8px}#play .row .btn{padding-inline:10px;font-size:16px;white-space:nowrap}
+#tray{width:min(calc(100svh - 66px),40vw);min-width:0;grid-column:2;grid-row:1/3}#left{font-size:23px}}
 .tray g[role]{cursor:pointer;outline:none}
 .up{transition:transform .18s}
 @media(hover:hover){.tray g[role]:hover .up{transform:translateY(-7px)}}
@@ -188,13 +181,13 @@ dialog::backdrop{background:#2b0308d9}
 dialog[open] .l,dialog[open] .r{animation:br .7s .25s cubic-bezier(.3,1.5,.5,1) backwards}
 @keyframes br{from{transform:none}}
 .slip{position:relative;margin:-46px 6px 18px;padding:20px 16px;background:#fffdf5;color:var(--ink);box-shadow:0 5px 0 #4c040c}
+.slip .long{font-size:23px;line-height:1.18}
+@media(max-height:500px){.split{height:120px}.slip{padding:12px 14px;margin-bottom:12px}#won{margin-bottom:10px;font-size:21px}dialog{padding:12px 18px}}
 dialog[open] .slip{animation:up .5s .7s ease-out backwards}
 @keyframes up{from{transform:translateY(-40px) scaleY(.05);opacity:0}}
 .slip .big{font-size:29px;line-height:1.1;margin:2px 0 0;overflow-wrap:anywhere}
-.slip small,#task small{display:block;font-size:15px;font-weight:600}
+.slip small{display:block;font-size:15px;font-weight:600}
 .slip small{color:var(--red)}
-#task{margin:0 0 20px;font-size:19px;font-weight:600}
-#task small{color:var(--gold)}
 #won{position:relative;margin:0 0 14px;color:var(--gold);font-size:25px}
 #cpic{position:absolute;left:50%;top:6px;width:92px;height:92px;margin-left:-46px;overflow:visible}
 dialog[open] #cpic{animation:cn .9s .6s cubic-bezier(.3,1.6,.5,1) backwards}
@@ -204,19 +197,44 @@ dialog[open] #cpic{animation:cn .9s .6s cubic-bezier(.3,1.6,.5,1) backwards}
 <dialog id="dlg" aria-labelledby="wish"><div class="split" aria-hidden="true"><svg class="l" id="hl"></svg><svg class="r" id="hr"></svg><svg id="cpic" viewBox="-34 -38 68 72"><use href="#para"/></svg></div>
 <div class="slip"><small id="yr"></small><p class="big" id="wish"></p></div>
 <p class="big" id="won">Ти намери парата! Ти си късметлията.</p>
-<p id="task"><small>Предизвикателство</small><span id="tt"></span></p>
 <div class="acts"><button class="btn line" id="share">Сподели</button><button class="btn" id="ok">Подай нататък</button></div></dialog>
 
+<style>
+#dark{width:min(760px,100%);max-width:none;height:min(720px,100%);max-height:none;padding:0;background:radial-gradient(circle at 50% 92px,#7a3f12 0,#3a1a0a 210px,#120704 470px);border-radius:18px;overflow:hidden}
+#dark[open]{display:flex;flex-direction:column;animation:dk .9s ease-out}
+#dark::backdrop{background:#080302f5;animation:lamp .9s ease-out}
+@keyframes lamp{from{background:#08030200}}
+@keyframes dk{0%,35%{opacity:0}}
+#dark header{flex:none;padding:14px 18px 12px}
+#dark header svg{display:block;width:min(420px,100%);height:112px;margin:auto}
+#dark h2{font-size:clamp(28px,6vw,40px);color:var(--gold)}
+#dark header p{margin:4px 0 0}
+.flm{transform-box:fill-box;transform-origin:50% 100%;animation:fl .6s ease-in-out infinite alternate}
+.eye{transform-box:fill-box;transform-origin:center;animation:bl 4.2s infinite}.eye.b{animation-delay:1.7s}
+@keyframes bl{0%,92%,100%{scale:1 1}96%{scale:1 .08}}
+#list{flex:1;list-style:none;margin:0;padding:10px 18px 22px;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:14px 18px;align-content:start;scrollbar-color:#a8683a transparent}
+#list li{display:flex;background:#fff3d2;color:var(--ink);box-shadow:0 4px 0 #000;transform:rotate(var(--a))}
+#list li:focus-within{transform:none}
+#list textarea{flex:1;height:70px;min-height:70px;overflow:hidden;padding:12px 0 8px 14px;border:0;background:none;color:inherit;text-align:left;font:700 17px/1.35 "Sofia Sans",sans-serif;resize:none}
+#list button{flex:none;width:48px;border:0;background:none;color:var(--red);font-size:26px;cursor:pointer}
+#list .ghost{display:block;padding:20px;background:none;box-shadow:none;color:var(--white);text-align:center}
+#dark footer{flex:none;padding:12px 18px max(16px,env(safe-area-inset-bottom));background:#120704}
+#dark footer .btn{width:100%;background:var(--gold)}
+@media(min-width:620px){#list{grid-template-columns:1fr 1fr}#list .ghost{grid-column:1/-1}#dark footer .btn{width:300px}}
+@media(max-height:500px){#dark{height:100%;border-radius:0}#dark header{padding:8px 18px 4px}#dark header svg,#dark header p{display:none}#dark h2{font-size:24px}#dark footer{padding-block:8px}}
+@media(max-width:619px){#dark{width:100%;height:100%;border-radius:0}}
+</style>
+<dialog id="dark" aria-labelledby="dh"><header><svg viewBox="0 0 420 112" aria-hidden="true"><g class="eye" transform="translate(26 40)"><ellipse rx="9" ry="11" fill="#ffe9a8"/><ellipse cx="26" rx="9" ry="11" fill="#ffe9a8"/><circle cx="3" cy="2" r="4" fill="#0d0503"/><circle cx="29" cy="2" r="4" fill="#0d0503"/></g><g class="eye b" transform="translate(352 66)"><ellipse rx="9" ry="11" fill="#ffe9a8"/><ellipse cx="26" rx="9" ry="11" fill="#ffe9a8"/><circle cx="3" cy="2" r="4" fill="#0d0503"/><circle cx="29" cy="2" r="4" fill="#0d0503"/></g><path d="M172 98h76l-8 12h-60z" fill="#b57714"/><rect x="194" y="50" width="32" height="50" rx="3" fill="#fff3d2"/><path d="M194 54c0 14 8 8 8 18s8 4 8-6v-14z" fill="#e3cf9f"/><path d="M210 50v-8" stroke="#3a130c" stroke-width="3"/><g class="flm"><path d="M210 2c16 20 14 42 0 42s-16-22 0-42z" fill="#ff9a2e"/><path d="M210 20c8 10 7 23 0 23s-8-13 0-23z" fill="#fff0a8"/></g></svg>
+<h2 id="dh" tabindex="-1" autofocus style="outline:none">Тихо! Никой не трябва да те види.</h2><p id="dsub"></p></header><ul id="list" aria-label="Късмети"></ul><footer><button class="btn" id="lamp">Светни лампите</button></footer></dialog>
+
 <script>{
-// Готовите късмети пълнят парчетата, за които няма написан. {y} е новата година, {p} е старата.
-const W=["Личният ти лекар ще забрави как изглеждаш.","Някой на тази маса те обича повече, отколкото си признава.","Ще намериш пари в старо яке. После и в ново.","Куфарът ти няма да събере прах.","Ще те хвалят, и то не само преди да ти поискат услуга.","Каквото се развали вкъщи, ще се оправи от първия път.","Приятелите ще ти звънят и когато не се местят.","Осем часа сън на нощ. Да, наистина.","Ще започнеш хоби и няма да го зарежеш до февруари.","Добра новина идва оттам, откъдето не я чакаш.","Ще кажеш „да“ на нещо, което отлагаш от години.","Всички светофари ще са зелени.","Голямата печалба! Годината е твоя.","Ще имаш повече почивни дни, отколкото планове за тях.","Едно старо желание ще се сбъдне съвсем навреме.","Телефонът ти ще звъни само за хубаво.","Ще се смееш до сълзи поне веднъж седмично.","Ще спечелиш спор, без да кажеш и дума.","Морето те чака. И то за повече от уикенд.","Ще срещнеш човек, който ще ти промени годината.","Ще паркираш от първия опит. Цяла година.","Домът ти ще е пълен с гости, които помагат с чиниите.","Чорапите ти ще излизат от пералнята по двойки.","Батерията ти няма да пада под 20%. И твоята, и на телефона.","Ще получиш подарък, който наистина искаш.","Планината ще те види по-често от дивана.","Ще сготвиш нещо, за което ще ти искат рецептата.","Опашката, на която се наредиш, ще е най-бързата.","Някой ще ти върне пари, за които вече не се сещаш.","Ще научиш нещо ново и ще се хвалиш с право.","Понеделниците ще ти се струват като петъци.","Ще намериш точно това, което търсиш, на първото място.","Голяма любов или голяма ваканция. Може и двете.","Ще чуеш „гордея се с теб“ от важен човек.","Идея, която ти хрумне под душа, ще се окаже гениална.","Ще ти се отвори парашутът за всеки смел скок.","Ще изпратиш важното писмо и отговорът ще е „да“.","Доматите ти ще са сладки, а съседите още повече.","Ще пътуваш до място, което досега е само в списъка ти.","Здраве, смях и пълна маса. Целият комплект."],
-T=["Вдигни тост за човека отляво.","Разкажи най-смешната си случка от {p}.","Избери песен. Всички стават да танцуват!","Направи комплимент на трима души на масата.","Предскажи нещо за {y}. Догодина ще проверим.","Прегърни човека, който е правил баницата.","Размени късмета си с когото поискаш.","Имунитет! Тази вечер не миеш чинии.","Тайна мисия: накарай някого да каже „наздраве“ до пет минути.","Имитирай някого от масата. Останалите познават.","Кажи едно нещо, за което благодариш на {p}.","Обади се на някого, който не е тук, и му честити.","Сипи на всички, чиято чаша е празна.","Кажи наздраве на три езика.","Направи обща снимка. Всички с най-смешната си физиономия.","Кажи скороговорка три пъти подред, бързо.","Разкажи виц. Ако никой не се засмее, разкажи втори.","Изпей един ред от любимата си песен.","Издай едно свое обещание за новата година.","Познай какъв късмет иска човекът отдясно.","Говори само в рими до следващото парче.","Избери кой да изпълни задача вместо теб. Ти я измисляш."];
+// Готовите късмети пълнят парчетата, за които няма написан.
+const W=["Личният ти лекар ще забрави как изглеждаш.","Някой на тази маса те обича повече, отколкото си признава.","Ще намериш пари в старо яке. После и в ново.","Куфарът ти няма да събере прах.","Ще те хвалят, и то не само преди да ти поискат услуга.","Каквото се развали вкъщи, ще се оправи от първия път.","Приятелите ще ти звънят и когато не се местят.","Осем часа сън на нощ. Да, наистина.","Ще започнеш хоби и няма да го зарежеш до февруари.","Добра новина идва оттам, откъдето не я чакаш.","Ще кажеш „да“ на нещо, което отлагаш от години.","Всички светофари ще са зелени.","Голямата печалба! Годината е твоя.","Ще имаш повече почивни дни, отколкото планове за тях.","Едно старо желание ще се сбъдне съвсем навреме.","Телефонът ти ще звъни само за хубаво.","Ще се смееш до сълзи поне веднъж седмично.","Ще спечелиш спор, без да кажеш и дума.","Морето те чака. И то за повече от уикенд.","Ще срещнеш човек, който ще ти промени годината.","Ще паркираш от първия опит. Цяла година.","Домът ти ще е пълен с гости, които помагат с чиниите.","Чорапите ти ще излизат от пералнята по двойки.","Батерията ти няма да пада под 20%. И твоята, и на телефона.","Ще получиш подарък, който наистина искаш.","Планината ще те види по-често от дивана.","Ще сготвиш нещо, за което ще ти искат рецептата.","Опашката, на която се наредиш, ще е най-бързата.","Някой ще ти върне пари, за които вече не се сещаш.","Ще научиш нещо ново и ще се хвалиш с право.","Понеделниците ще ти се струват като петъци.","Ще намериш точно това, което търсиш, на първото място.","Голяма любов или голяма ваканция. Може и двете.","Ще чуеш „гордея се с теб“ от важен човек.","Идея, която ти хрумне под душа, ще се окаже гениална.","Ще ти се отвори парашутът за всеки смел скок.","Ще изпратиш важното писмо и отговорът ще е „да“.","Доматите ти ще са сладки, а съседите още повече.","Ще пътуваш до място, което досега е само в списъка ти.","Здраве, смях и пълна маса. Целият комплект."];
 const $=i=>document.getElementById(i),MIN=4,MAX=40;
 const now=new Date(),Y=now.getFullYear()+(now.getMonth()>5?1:0);
-const fill=(s,y)=>s.replace('{y}',y).replace('{p}',y-1);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const clean=()=>S.own.map(s=>s.trim()).filter(Boolean);
-let S={n:22,own:[],tasks:false,coin:true,game:null,view:'write'},sure=0;
+let S={n:22,own:[],coin:true,game:null,view:'write'},sure=0;
 try{const o=JSON.parse(localStorage.getItem('banitsa-app'));if(o?.n)S=o}catch{}
 const save=()=>{try{localStorage.setItem('banitsa-app',JSON.stringify(S))}catch{}};
 
@@ -249,21 +267,27 @@ const paint=(el,n,live)=>{const c=cut(n),id=el.id,o=c.map((_,i)=>i).sort((a,b)=>
 // Начална страница: писане
 const calmly=matchMedia('(prefers-reduced-motion:reduce)');
 const calm=()=>{sure=0;$('bake').textContent='Изпечи баницата'};
-const stat=()=>{const k=clean().length,r=S.n-k;
- $('sum0').textContent=k===0?'Купичката е празна':k===1?'1 късмет в купичката':`${k} късмета в купичката`;
+const room=()=>S.n-clean().length;
+const stat=msg=>{const k=clean().length,r=S.n-k;
+ $('sum0').innerHTML=`${k} от ${S.n}<small>${k===1?'късмет':'късмета'}</small>`;$('rev').disabled=!k;$('put').disabled=r<=0;
  $('slips').innerHTML=Array.from({length:Math.min(k,16)},(_,i)=>{const x=40+(i*67%160)+10,a=(i*37%50)-25,y=34+(i*13%26);return`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-13" y="0" width="28" height="66" fill="#d9bf98"/><rect x="-15" y="-2" width="28" height="66" fill="#fffdf5"/><path d="M-9 8h16M-9 16h11" stroke="#a50f1f" stroke-width="3"/></g>`}).join('');
- $('stat').textContent=!k?'Можеш и без да пишеш: ще сложим готови.':r>1?`За останалите ${r} парчета имаме готови.`:r===1?'За последното парче имаме готов.':r===0?'Точно по един за всяко парче.':`Повече са от парчетата. Ще влязат ${S.n} на случаен принцип.`};
-const tilt=[-2.5,1.8,-1,2.6,-1.9,1.1];
-const list=fresh=>{const L=S.own.map((s,i)=>{const k=S.own.length-i;
+ $('new').placeholder=r<=0?'Купичката е пълна':'Леля Мария най-после ще издаде рецептата';
+ $('stat').textContent=msg||(!k?'Ако не напишеш, ще сложим готови.':r>1?`Още ${r} места. Празните пълним с готови.`:r===1?'Остава още едно място.':'Пълна е! За още късмети добави парчета.');
+ $('dsub').textContent=k===1?'1 късмет в купичката':`${k} късмета в купичката`};
+const tilt=[-.8,.6,-.4,.9,-.6,.4];
+const grow=a=>{a.style.height='70px';a.style.height=a.scrollHeight+'px'};
+const list=()=>{const L=S.own.map((s,i)=>{const k=S.own.length-i;
  const li=document.createElement('li'),a=document.createElement('textarea'),x=document.createElement('button');
- li.style.setProperty('--a',tilt[k%6]+'deg');if(i<fresh)li.className='new';
- a.value=s;a.id='k'+i;a.maxLength=120;a.setAttribute('aria-label','Късмет '+k);a.oninput=()=>{S.own[i]=a.value.replace(/\n/g,' ');save();stat()};a.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();a.blur()}};
- x.type='button';x.textContent='×';x.setAttribute('aria-label','Махни късмет '+k);x.onclick=()=>{S.own.splice(i,1);save();list(0)};
+ li.style.setProperty('--a',tilt[k%6]+'deg');
+ a.value=s;a.id='k'+i;a.maxLength=120;a.setAttribute('aria-label','Късмет '+k);a.oninput=()=>{S.own[i]=a.value.replace(/\n/g,' ');save();stat();grow(a)};a.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();a.blur()}};
+ x.type='button';x.textContent='×';x.setAttribute('aria-label','Махни късмет '+k);x.onclick=()=>{S.own.splice(i,1);save();list();$('list').querySelectorAll('textarea').forEach(grow);$('dh').focus()};
  li.append(a,x);return li});
- if(!L.length){const g=document.createElement('li');g.className='ghost';g.textContent='Тук ще се наредят листчетата с твоите късмети';L.push(g)}
- $('list').replaceChildren(...L);if(fresh)$('list').scrollTo(0,0);stat()};
-const veil=h=>{$('hid').hidden=!h;$('list').hidden=h};
-$('peek').onclick=()=>veil(false);
+ if(!L.length){const g=document.createElement('li');g.className='ghost';g.textContent='Купичката е празна. Светни лампите и напиши нещо.';L.push(g)}
+ $('list').replaceChildren(...L);stat()};
+$('rev').onclick=()=>{list();$('dark').showModal();$('list').querySelectorAll('textarea').forEach(grow);$('list').scrollTo(0,0)};
+$('lamp').onclick=()=>$('dark').close();
+$('dark').onclick=e=>{if(e.target===$('dark')){const b=$('dark').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('dark').close()}};
+$('dark').onclose=()=>{S.own=S.own.filter(t=>t.trim());save();stat()};
 // Листчето излита от полето и пада в купичката
 const fly=v=>{if(calmly.matches||!document.body.animate)return;
  const a=$('new').getBoundingClientRect(),b=$('bowl').getBoundingClientRect(),d=document.createElement('div');
@@ -271,12 +295,14 @@ const fly=v=>{if(calmly.matches||!document.body.animate)return;
  const w=d.getBoundingClientRect(),x=b.left+b.width/2-a.left-w.width/2,y=b.top+b.height*.35-a.top-w.height/2;
  d.animate([{transform:'none'},{transform:`translate(${x*.5}px,-70px) rotate(-10deg) scale(.8)`,offset:.45},{transform:`translate(${x}px,${y}px) rotate(80deg) scale(.25)`,opacity:.9}],{duration:650,easing:'ease-in-out'}).onfinish=()=>{d.remove();
   $('bowl').animate([{transform:'none'},{transform:'scale(1.07,.93)'},{transform:'none'}],260)}};
-const setN=v=>{S.n=Math.min(MAX,Math.max(MIN,Math.round(v)||S.n));$('n').value=S.n;paint($('prev'),S.n);stat();save()};
+const setN=v=>{const k=Math.min(MAX,clean().length),w=Math.round(v)||S.n;S.n=Math.min(MAX,Math.max(MIN,k,w));$('n').value=S.n;
+ $('nmsg').textContent=w<k?`Вече имаш ${k} късмета, затова парчетата не може да са по-малко.`:'';paint($('prev'),S.n);stat();save()};
 $('less').onclick=()=>setN(S.n-1);$('more').onclick=()=>setN(S.n+1);$('n').onchange=()=>setN(+$('n').value);
-$('go').onclick=()=>{$('new').focus({preventScroll:true});$('desk').scrollIntoView({behavior:calmly.matches?'auto':'smooth'})};
+$('go').onclick=()=>{$('new').focus({preventScroll:true});$('kit').scrollIntoView({behavior:calmly.matches?'auto':'smooth'})};
 $('coin').onchange=()=>{S.coin=$('coin').checked;save()};
-$('tasks').onchange=()=>{S.tasks=$('tasks').checked;save()};
-const add=()=>{const v=$('new').value.split('\n').map(t=>t.trim().slice(0,120)).filter(Boolean);$('new').value='';if(!v.length)return;fly(v[0]);S.own.unshift(...v.reverse());save();list(v.length)};
+const add=()=>{const all=$('new').value.split('\n').map(t=>t.trim().slice(0,120)).filter(Boolean),v=all.slice(0,Math.max(0,room())),rest=all.slice(v.length);
+ $('new').value=rest.join('\n');if(v.length){fly(v[0]);S.own.unshift(...[...v].reverse());save()}
+ stat(rest.length?`Няма място за ${rest.length===1?'последния късмет':`последните ${rest.length} късмета`}. Добави парчета.`:'')};
 $('f').onsubmit=e=>{e.preventDefault();add();$('new').focus({preventScroll:true})};
 $('new').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
 const running=()=>S.game&&S.game.open.length&&S.game.open.length<S.game.n;
@@ -284,8 +310,7 @@ $('bake').onclick=()=>{
  if(running()&&!sure){sure=1;$('bake').textContent='Старата още не е изядена. Натисни пак';setTimeout(calm,4000);return}
  calm();add();
  const n=S.n,w=mix([...mix(clean()).slice(0,n),...mix(W).slice(0,Math.max(0,n-clean().length))]);
- const t=S.tasks?[...mix(T),...mix(T)].slice(0,n):null;
- S.game={n,y:Y,w,t,coin:S.coin?Math.random()*n|0:-1,open:[]};S.view='play';save();film(n)};
+ S.game={n,y:Y,w,coin:S.coin?Math.random()*n|0:-1,open:[]};S.view='play';save();film(n)};
 // Анимацията: месене, точене, късмети, навиване, печене
 let timer=0;
 const done=()=>{clearTimeout(timer);$('film').hidden=true;document.body.style.overflow='';show()};
@@ -327,7 +352,7 @@ const draw=()=>{const G=S.game,n=G.n-G.open.length;
  $('left').textContent=n===0?`Тавата е празна. Честита ${G.y}!`:n===1?'Остана последното парче':`Остават ${n} парчета`;$('any').hidden=!n;
  $('cs').textContent=!(G.coin>=0)?'':G.open.includes(G.coin)?'Парата вече е намерена.':'Парата още е вътре.'};
 const pick=i=>{const G=S.game;if(!G.open.includes(i)){G.open.push(i);save();draw()}
- $('yr').textContent=`Късметът ти за ${G.y}`;$('wish').textContent=fill(G.w[i],G.y);$('task').hidden=!G.t;if(G.t)$('tt').textContent=fill(G.t[i],G.y);
+ $('yr').textContent=`Късметът ти за ${G.y}`;$('wish').textContent=G.w[i];$('wish').className=G.w[i].length>70?'big long':'big';
  const h=$('tray').querySelector(`[data-i="${i}"] .hole`),b=h.getBBox(),z=Math.max(b.width,b.height)+6;
  for(const s of['hl','hr']){$(s).setAttribute('viewBox',`${b.x+b.width/2-z/2} ${b.y+b.height/2-z/2} ${z} ${z}`);$(s).innerHTML=`<g clip-path="url(#tray${i})"><use href="#b"/></g><path d="${h.getAttribute('d')}" fill="none" stroke="#7a3c10" stroke-width="2"/>`}
  const lucky=G.coin===i;$('won').hidden=!lucky;$('cpic').style.display=lucky?'':'none';
@@ -343,7 +368,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 const show=()=>{const p=S.view==='play'&&S.game;
  document.body.className=p?'':'write';$('play').hidden=!p;$('write').hidden=!!p;
  if(p){paint($('tray'),S.game.n,true);draw()}
- else{$('back').hidden=!running();veil(!!running()&&S.own.length>0);$('tasks').checked=S.tasks;$('coin').checked=S.coin=S.coin??true;setN(S.n);list(0)}
+ else{$('back').hidden=!running();$('coin').checked=S.coin=S.coin??true;setN(S.n)}
  scrollTo(0,0)};
 show();
 }</script></body></html>
