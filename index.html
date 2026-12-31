@@ -111,7 +111,7 @@ button,input{font:inherit;color:inherit}
 <div id="desk"><div class="wrap dg2">
 <div class="pot"><svg id="bowl" viewBox="0 0 260 194" aria-hidden="true"><ellipse cx="130" cy="184" rx="86" ry="9" fill="#4a2410"/><ellipse cx="130" cy="82" rx="118" ry="26" fill="#5a1f10"/><g id="slips"></g><path d="M12 82c0 58 40 100 80 102h76c40-2 80-44 80-102-10 18-60 27-118 27S22 100 12 82z" fill="#b5532f"/><path d="M196 104c30-4 46-12 52-22 0 58-40 100-80 102h-22c34-14 52-44 50-80z" fill="#8f3f22"/><path d="M30 122c14 10 24-6 38 4s26-4 40 4 26-6 40 2 26-8 40 0 22-8 38-14" fill="none" stroke="#ffd04f" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec"><circle cx="66" cy="148" r="6"/><circle cx="104" cy="156" r="6"/><circle cx="144" cy="156" r="6"/><circle cx="184" cy="148" r="6"/></g></svg><p class="big" id="sum0"></p></div>
 <form id="f"><label class="lab" for="new">Напиши късмет <span>(ако не напишеш, ще сложим готови)</span></label>
-<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Леля Мария най-после ще издаде рецептата"></textarea>
+<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Чака те година, пълна с хубави изненади"></textarea>
 <div class="btns"><button class="btn" id="put">Сложи късмет</button><button class="btn line" type="button" id="rev">Прегледай късметите</button></div><label class="chk"><input type="checkbox" id="coin"><span><b>Сложи пара в едно парче</b></span></label><p id="stat" role="status"></p></form></div>
 <div class="bar"><div class="wrap row"><button class="btn" id="bake">Изпечи баницата</button><button class="btn line" id="back">Назад към баницата</button></div></div></div></section>
 </main>
@@ -272,7 +272,7 @@ const room=()=>S.n-clean().length;
 const stat=msg=>{const k=clean().length,r=S.n-k;
  $('sum0').innerHTML=`<span style="white-space:nowrap">${k} от ${S.n}</span> <small>${k===1?'късмет':'късмета'}</small>`;$('rev').disabled=!k;$('put').disabled=r<=0;
  $('slips').innerHTML=Array.from({length:Math.min(k,16)},(_,i)=>{const x=40+(i*67%160)+10,a=(i*37%50)-25,y=34+(i*13%26);return`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-13" y="0" width="28" height="66" fill="#d9bf98"/><rect x="-15" y="-2" width="28" height="66" fill="#fffdf5"/><path d="M-9 8h16M-9 16h11" stroke="#a50f1f" stroke-width="3"/></g>`}).join('');
- $('new').placeholder=r<=0?'Купичката е пълна':'Леля Мария най-после ще издаде рецептата';
+ $('new').placeholder=r<=0?'Купичката е пълна':'Чака те година, пълна с хубави изненади';
  $('stat').textContent=msg||(!k?'':r>1?`Има място за още ${r}.`:r===1?'Остава още едно място.':'Пълна е! За още късмети добави парчета.');
  $('dsub').textContent=k===1?'1 късмет в купичката':`${k} късмета в купичката`};
 const tilt=[-.8,.6,-.4,.9,-.6,.4];
