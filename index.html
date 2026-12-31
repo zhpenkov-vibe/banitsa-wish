@@ -61,7 +61,7 @@ button,input{font:inherit;color:inherit}
 </style>
 <main id="write">
 <section class="hero wrap"><h1>Късмети от баница</h1><p class="sub">Напиши късмети, изпечи баницата и теглете парче по парче от един телефон.</p>
-<div class="show"><div><p class="big" style="font-size:30px">Всяко парче крие късмет</p><p style="margin:10px 0 0">Ти ги пишеш, пещта ги разбърква. Никой не знае кое на кого ще се падне.</p></div>
+<div class="show"><div><p class="big" style="font-size:30px">Всяко парче крие късмет</p><p style="margin:10px 0 0">Ти ги пишеш, ние ги разбъркваме. Никой не знае кое на кого ще се падне.</p></div>
 <div class="pic"><div class="tray" id="prev" aria-hidden="true"></div><div class="tag">Ще паркираш от първия опит. Цяла година.</div></div>
 <div><label class="cap" for="n">На колко парчета да е?</label>
 <div class="step"><button id="less" aria-label="Едно парче по-малко">−</button><input id="n" type="number" inputmode="numeric" min="4" max="40"><button id="more" aria-label="Едно парче повече">+</button></div>
@@ -72,45 +72,47 @@ button,input{font:inherit;color:inherit}
 .kitchen{background:var(--white);color:var(--ink);padding-top:22px}
 .kitchen h2{font-size:clamp(30px,3.4vw,42px);text-align:center}
 .wall{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-items:center;margin-top:10px}
-.oven{display:block;width:132px;aspect-ratio:480/460;grid-column:2}
+.oven{display:block;width:132px;aspect-ratio:480/452;grid-column:2}
 .deco{display:none;width:min(170px,22vw);align-self:center}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}
 .fl.two{animation-duration:.7s}
 @keyframes fl{from{transform:scaleY(.9)}to{transform:scaleY(1.06) skewX(3deg)}}
 #desk{color:var(--white);border-top:14px solid #a8683a;background:#74401f;background-image:repeating-linear-gradient(0deg,transparent 0 92px,#56290f 92px 96px),repeating-linear-gradient(1.2deg,transparent 0 17px,#6a3819 17px 19px,transparent 19px 41px,#7f4925 41px 43px)}
-.dg2{display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-areas:"bowl form" "rev rev";gap:12px 16px;padding-top:18px;max-width:792px}
+.dg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"lab lab" "bowl ta" "btns btns" "coin coin" "stat stat";gap:12px 16px;padding-top:18px;max-width:812px}
 .pot{grid-area:bowl;align-self:center;text-align:center}
-#bowl{display:block;width:100%;aspect-ratio:260/194;overflow:visible;margin-top:12px}
-#sum0{font-size:24px;color:var(--gold);margin-top:10px}
-#sum0 small{display:block;font:600 15px/1.3 "Sofia Sans",sans-serif;color:var(--white)}
-#f{grid-area:form}
-.lab{display:block;font-weight:800;margin-bottom:6px}
-#new{display:block;width:100%;height:92px;padding:11px 13px;border:0;border-radius:4px;background:#fffdf5;color:var(--ink);font:600 17px/1.35 "Sofia Sans",sans-serif;resize:none;box-shadow:0 5px 0 #4a2410}
+#bowl{display:block;width:100%;aspect-ratio:260/194;overflow:visible;margin-top:8px}
+#sum0{font-size:24px;color:var(--gold);margin-top:6px}
+#sum0 small{font:600 15px/1.3 "Sofia Sans",sans-serif;color:var(--white)}
+#f{display:contents}
+.lab{grid-area:lab;font-weight:800;line-height:1.3}.lab span{font-weight:400;font-size:16px}
+#new{grid-area:ta;align-self:center;display:block;width:100%;height:128px;padding:11px 13px;border:0;border-radius:4px;background:#fffdf5;color:var(--ink);font:600 17px/1.35 "Sofia Sans",sans-serif;resize:none;box-shadow:0 5px 0 #4a2410}
 #new::placeholder{color:#806a5c;opacity:1}
-#f .btn{width:100%;margin-top:14px;padding-inline:8px;min-height:48px;line-height:1.2}
+.btns{grid-area:btns;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.btns .btn{padding-inline:8px;min-height:50px;line-height:1.2}
 .btn:disabled{opacity:.5;cursor:default}
-#stat{margin:0;grid-column:1/-1;font-size:16px;min-height:1.5em}
-#rev{grid-area:rev;min-height:46px}
+#stat{grid-area:stat;margin:-8px 0 0;font-size:16px;min-height:1.5em}
+@media(max-height:620px) and (max-width:480px){.oven{width:96px}.kitchen{padding-top:12px}#new{height:104px}.dg2{padding-top:12px;gap:8px 14px}}
+@media(max-height:500px) and (orientation:landscape){.oven{width:120px}#new{height:84px}}
 .fly{position:fixed;z-index:5;padding:10px 14px;max-width:280px;background:#fffdf5;color:var(--ink);box-shadow:0 4px 0 #4a2410;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-.chk{display:flex;gap:12px;margin-top:8px;align-items:center;min-height:46px;cursor:pointer;line-height:1.3}
+.chk{grid-area:coin;display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer;line-height:1.3}
 .chk input{width:26px;height:26px;accent-color:var(--gold);flex:none;margin:0}
 .chk b{display:block}
 .bar{position:sticky;bottom:0;margin-top:10px;padding-block:10px max(14px,env(safe-area-inset-bottom));background:#56290f;z-index:2}
 #bake{flex:1 1 220px;min-height:54px;font-size:20px;background:var(--gold)}
 @media(min-width:760px){.kitchen{padding-top:32px}.oven{width:236px}.deco{display:block}
-.dg2{grid-template-columns:230px minmax(0,1fr);grid-template-areas:"bowl form" "rev form";gap:12px 48px;padding-top:26px}
-#bowl{width:172px;margin:6px auto 0}#sum0{font-size:28px}#new{height:118px;font-size:19px}
+.dg2{grid-template-columns:290px minmax(0,440px);justify-content:center;grid-template-areas:"bowl lab" "bowl ta" "bowl btns" "bowl coin" "bowl stat";gap:10px 50px;padding-top:26px}
+#bowl{margin:0}#sum0{font-size:30px}#new{height:92px;font-size:18px}
 #bake{flex:0 1 380px}.bar .row{justify-content:center}}
 </style>
 <section class="kitchen" id="kit"><h2>Пещта е запалена</h2>
 <div class="wrap wall"><svg class="deco" viewBox="0 0 270 250" aria-hidden="true"><rect x="10" y="150" width="250" height="16" fill="#a8683a"/><path d="M38 166h14v30zM232 166h-14v30z" fill="#74401f"/><path d="M42 150c-22-28-18-56 4-66V66h36v18c22 10 26 38 4 66z" fill="#b5532f"/><path d="M82 72c30-4 34 40 8 46" fill="none" stroke="#b5532f" stroke-width="9"/><path d="M31 112q8-9 16 0t16 0 16 0 16 0" fill="none" stroke="#ffd04f" stroke-width="6"/><path d="M128 150V96h52v54z" fill="#f0c878"/><path d="M128 114h52v36h-52z" fill="#d98a1f"/><rect x="123" y="84" width="62" height="14" rx="3" fill="#a50f1f"/><path d="M206 150v-42c0-10 8-12 8-20V70h18v18c0 8 8 10 8 20v42z" fill="#7d8f3c"/><rect x="212" y="60" width="22" height="12" fill="#74401f"/></svg>
-<svg class="oven" viewBox="0 0 480 460" aria-hidden="true"><use href="#oven"/></svg>
+<svg class="oven" viewBox="0 0 480 452" aria-hidden="true"><use href="#oven" width="480" height="460"/></svg>
 <svg class="deco" viewBox="0 0 270 250" aria-hidden="true"><path d="M40 16h190" stroke="#74401f" stroke-width="10" stroke-linecap="round"/><path d="M84 16v190M188 16v170" stroke="#a8683a" stroke-width="4"/><g id="pep"><path d="M84 40c22-8 42 6 46 34-18 0-42-8-46-34z" fill="#c2182b"/><path d="M84 40c-22-8-42 6-46 34 18 0 42-8 46-34z" fill="#a50f1f"/><path d="M78 38q6-10 12 0z" fill="#5f7a2c"/></g><use href="#pep" y="42"/><use href="#pep" y="84"/><use href="#pep" y="126"/><g id="gar"><path d="M188 36c-6 14-26 16-26 34 0 14 12 20 26 20s26-6 26-20c0-18-20-20-26-34z" fill="#fff" stroke="#dcc59c" stroke-width="4"/><path d="M188 44v42M180 58q-6 14 0 28M196 58q6 14 0 28" fill="none" stroke="#dcc59c" stroke-width="3"/></g><use href="#gar" y="52"/><use href="#gar" y="104"/></svg></div>
 <div id="desk"><div class="wrap dg2">
 <div class="pot"><svg id="bowl" viewBox="0 0 260 194" aria-hidden="true"><ellipse cx="130" cy="184" rx="86" ry="9" fill="#4a2410"/><ellipse cx="130" cy="82" rx="118" ry="26" fill="#5a1f10"/><g id="slips"></g><path d="M12 82c0 58 40 100 80 102h76c40-2 80-44 80-102-10 18-60 27-118 27S22 100 12 82z" fill="#b5532f"/><path d="M196 104c30-4 46-12 52-22 0 58-40 100-80 102h-22c34-14 52-44 50-80z" fill="#8f3f22"/><path d="M30 122c14 10 24-6 38 4s26-4 40 4 26-6 40 2 26-8 40 0 22-8 38-14" fill="none" stroke="#ffd04f" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec"><circle cx="66" cy="148" r="6"/><circle cx="104" cy="156" r="6"/><circle cx="144" cy="156" r="6"/><circle cx="184" cy="148" r="6"/></g></svg><p class="big" id="sum0"></p></div>
-<form id="f"><label class="lab" for="new">Напиши късмет</label>
-<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Леля Мария най-после ще издаде рецептата"></textarea><button class="btn" id="put">Сложи късмет в купичката</button><label class="chk"><input type="checkbox" id="coin"><span><b>Сложи пара в едно парче</b></span></label><p id="stat" role="status"></p></form>
-<button class="btn line" id="rev">Прегледай късметите</button></div>
+<form id="f"><label class="lab" for="new">Напиши късмет <span>(ако не напишеш, ще сложим готови)</span></label>
+<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Леля Мария най-после ще издаде рецептата"></textarea>
+<div class="btns"><button class="btn" id="put">Сложи късмет в купичката</button><button class="btn line" type="button" id="rev">Прегледай късметите</button></div><label class="chk"><input type="checkbox" id="coin"><span><b>Сложи пара в едно парче</b></span></label><p id="stat" role="status"></p></form></div>
 <div class="bar"><div class="wrap row"><button class="btn" id="bake">Изпечи баницата</button><button class="btn line" id="back">Назад към баницата</button></div></div></div></section>
 </main>
 
@@ -153,7 +155,7 @@ button,input{font:inherit;color:inherit}
 @media(max-width:374px){#play .row{gap:8px;flex-wrap:nowrap}#play .row .btn{padding-inline:8px;font-size:16px;flex:1 1 auto;white-space:nowrap}}
 #play .row{justify-content:center;margin-top:12px}
 #play .btn{padding-inline:16px}
-@media(min-width:860px){#play{grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:64px;min-height:calc(100vh - 44px);padding-block:24px 40px}#play h1{font-size:66px}#play .hint{font-size:20px;margin-top:14px}#play{max-width:1500px}#tray{width:min(calc(100vh - 130px),50vw,860px);grid-column:2;grid-row:1/3}#play .top{align-self:end}#play .low{align-self:start}#left{font-size:38px}#play .row{justify-content:flex-start;margin-top:20px}}
+@media(min-width:860px){#play{grid-template-columns:minmax(0,350px) auto;justify-content:center;align-items:center;text-align:left;gap:22px clamp(36px,5vw,72px);min-height:calc(100vh - 44px);padding-block:24px 40px}#play h1{font-size:66px}#play .hint{font-size:20px;margin-top:14px}#tray{width:min(calc(100vh - 130px),52vw,720px);grid-column:2;grid-row:1/3}#play .top{align-self:end}#play .low{align-self:start}#left{font-size:38px}#play .row{justify-content:flex-start;margin-top:20px}}
 @media(max-height:500px) and (orientation:landscape){.sew{height:18px}
 #play{grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:6px 36px;min-height:calc(100svh - 18px);padding-block:12px 20px}#play .top{align-self:end}#play .low{align-self:start}#play h1{font-size:34px}#play .row{justify-content:flex-start;margin-top:8px;flex-wrap:nowrap;gap:8px}#play .row .btn{padding-inline:10px;font-size:16px;white-space:nowrap}
 #tray{width:min(calc(100svh - 66px),40vw);min-width:0;grid-column:2;grid-row:1/3}#left{font-size:23px}}
@@ -234,7 +236,7 @@ const $=i=>document.getElementById(i),MIN=4,MAX=40;
 const now=new Date(),Y=now.getFullYear()+(now.getMonth()>5?1:0);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const clean=()=>S.own.map(s=>s.trim()).filter(Boolean);
-let S={n:22,own:[],coin:true,game:null,view:'write'},sure=0;
+let S={n:22,own:[],coin:true,game:null,view:'write'};
 try{const o=JSON.parse(localStorage.getItem('banitsa-app'));if(o?.n)S=o}catch{}
 const save=()=>{try{localStorage.setItem('banitsa-app',JSON.stringify(S))}catch{}};
 
@@ -266,13 +268,12 @@ const paint=(el,n,live)=>{const c=cut(n),id=el.id,o=c.map((_,i)=>i).sort((a,b)=>
 
 // Начална страница: писане
 const calmly=matchMedia('(prefers-reduced-motion:reduce)');
-const calm=()=>{sure=0;$('bake').textContent='Изпечи баницата'};
 const room=()=>S.n-clean().length;
 const stat=msg=>{const k=clean().length,r=S.n-k;
- $('sum0').innerHTML=`${k} от ${S.n}<small>${k===1?'късмет':'късмета'}</small>`;$('rev').disabled=!k;$('put').disabled=r<=0;
+ $('sum0').innerHTML=`<span style="white-space:nowrap">${k} от ${S.n}</span> <small>${k===1?'късмет':'късмета'}</small>`;$('rev').disabled=!k;$('put').disabled=r<=0;
  $('slips').innerHTML=Array.from({length:Math.min(k,16)},(_,i)=>{const x=40+(i*67%160)+10,a=(i*37%50)-25,y=34+(i*13%26);return`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-13" y="0" width="28" height="66" fill="#d9bf98"/><rect x="-15" y="-2" width="28" height="66" fill="#fffdf5"/><path d="M-9 8h16M-9 16h11" stroke="#a50f1f" stroke-width="3"/></g>`}).join('');
  $('new').placeholder=r<=0?'Купичката е пълна':'Леля Мария най-после ще издаде рецептата';
- $('stat').textContent=msg||(!k?'Ако не напишеш, ще сложим готови.':r>1?`Още ${r} места. Празните пълним с готови.`:r===1?'Остава още едно място.':'Пълна е! За още късмети добави парчета.');
+ $('stat').textContent=msg||(!k?'':r>1?`Има място за още ${r}.`:r===1?'Остава още едно място.':'Пълна е! За още късмети добави парчета.');
  $('dsub').textContent=k===1?'1 късмет в купичката':`${k} късмета в купичката`};
 const tilt=[-.8,.6,-.4,.9,-.6,.4];
 const grow=a=>{a.style.height='70px';a.style.height=a.scrollHeight+'px'};
@@ -307,8 +308,7 @@ $('f').onsubmit=e=>{e.preventDefault();add();$('new').focus({preventScroll:true}
 $('new').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
 const running=()=>S.game&&S.game.open.length&&S.game.open.length<S.game.n;
 $('bake').onclick=()=>{
- if(running()&&!sure){sure=1;$('bake').textContent='Старата още не е изядена. Натисни пак';setTimeout(calm,4000);return}
- calm();add();
+ add();
  const n=S.n,w=mix([...mix(clean()).slice(0,n),...mix(W).slice(0,Math.max(0,n-clean().length))]);
  S.game={n,y:Y,w,coin:S.coin?Math.random()*n|0:-1,open:[]};S.view='play';save();film(n)};
 // Анимацията: месене, точене, късмети, навиване, печене
