@@ -50,10 +50,9 @@ button,input{font:inherit;color:inherit}
 #prev{width:min(270px,70vw)}
 .pic{position:relative}
 .tag{position:absolute;right:-26px;top:-8px;width:146px;padding:10px 12px;background:#fffdf5;color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;transform:rotate(7deg);box-shadow:0 5px 0 #4c040c}
-.step{display:flex;align-items:center;justify-content:center;gap:14px}
+.step{display:flex;align-items:center;justify-content:center;gap:4px}
 .step button{width:54px;height:54px;border:0;border-radius:50%;background:var(--white);color:var(--red);font-size:30px;font-weight:800;line-height:1;cursor:pointer}
-.step input{width:104px;height:66px;border:0;background:none;text-align:center;font:900 60px/1 "Sofia Sans Condensed",sans-serif;appearance:textfield;-moz-appearance:textfield}
-.step input::-webkit-inner-spin-button{appearance:none}
+.step input{width:128px;height:88px;margin:-6px 0;padding:0;border:0;border-radius:8px;background:none;text-align:center;font:900 60px/88px "Sofia Sans Condensed",sans-serif;-webkit-appearance:none;appearance:none}
 #nmsg{margin:4px auto 0;font-size:15px;max-width:250px}#nmsg:empty{display:none}
 .cap{display:block;font-weight:800;font-size:19px}
 @media(min-width:860px){.hero{padding-block:30px 80px}.show{grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(48px,7vw,96px);margin-top:64px}#prev{width:min(420px,48vh)}.show>:first-child{justify-self:end;max-width:270px;text-align:right}.show>:last-child{justify-self:start}.tag{right:-60px;top:6px;font-size:17px;width:170px}}
@@ -62,9 +61,9 @@ button,input{font:inherit;color:inherit}
 <main id="write">
 <section class="hero wrap"><h1>Късмети от баница</h1><p class="sub">Напиши късмети, изпечи баницата и теглете парче по парче от един телефон.</p>
 <div class="show"><div><p class="big" style="font-size:30px">Всяко парче крие късмет</p><p style="margin:10px 0 0">Ти ги пишеш, ние ги разбъркваме. Никой не знае кое на кого ще се падне.</p></div>
-<div class="pic"><div class="tray" id="prev" aria-hidden="true"></div><div class="tag" id="tag">Ще паркираш от първия опит. Цяла година.</div></div>
+<div class="pic"><div class="tray" id="prev" aria-hidden="true"></div><div class="tag" id="tag">Ще паркираш от първия опит. Винаги.</div></div>
 <div><label class="cap" for="n">На колко парчета да е?</label>
-<div class="step"><button id="less" aria-label="Едно парче по-малко">−</button><input id="n" type="number" inputmode="numeric" min="4" max="40"><button id="more" aria-label="Едно парче повече">+</button></div>
+<div class="step"><button id="less" aria-label="Едно парче по-малко">−</button><input id="n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"><button id="more" aria-label="Едно парче повече">+</button></div>
 <p id="nmsg" role="status"></p>
 <button class="btn" id="go" style="margin-top:12px">Напиши късметите</button></div></div></section>
 
@@ -111,7 +110,7 @@ button,input{font:inherit;color:inherit}
 <div id="desk"><div class="wrap dg2">
 <div class="pot"><svg id="bowl" viewBox="0 0 260 194" aria-hidden="true"><ellipse cx="130" cy="184" rx="86" ry="9" fill="#4a2410"/><ellipse cx="130" cy="82" rx="118" ry="26" fill="#5a1f10"/><g id="slips"></g><path d="M12 82c0 58 40 100 80 102h76c40-2 80-44 80-102-10 18-60 27-118 27S22 100 12 82z" fill="#b5532f"/><path d="M196 104c30-4 46-12 52-22 0 58-40 100-80 102h-22c34-14 52-44 50-80z" fill="#8f3f22"/><path d="M30 122c14 10 24-6 38 4s26-4 40 4 26-6 40 2 26-8 40 0 22-8 38-14" fill="none" stroke="#ffd04f" stroke-width="7" stroke-linecap="round"/><g fill="#fff8ec"><circle cx="66" cy="148" r="6"/><circle cx="104" cy="156" r="6"/><circle cx="144" cy="156" r="6"/><circle cx="184" cy="148" r="6"/></g></svg><p class="big" id="sum0"></p></div>
 <form id="f"><label class="lab" for="new">Напиши късмет <span>(ако не напишеш, ще сложим готови)</span></label>
-<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Чака те година, пълна с хубави изненади"></textarea>
+<textarea id="new" maxlength="4000" autocomplete="off" enterkeyhint="done" aria-describedby="stat" placeholder="Чакат те много хубави изненади"></textarea>
 <div class="btns"><button class="btn" id="put">Сложи късмет</button><button class="btn line" type="button" id="rev">Прегледай късметите</button></div><label class="chk"><input type="checkbox" id="coin"><span><b>Сложи пара в едно парче</b></span></label><p id="stat" role="status"></p></form></div>
 <div class="bar"><div class="wrap row"><button class="btn" id="bake">Изпечи баницата</button><button class="btn line" id="back">Назад към баницата</button></div></div></div></section>
 </main>
@@ -197,7 +196,7 @@ dialog[open] #cpic{animation:cn .9s .6s cubic-bezier(.3,1.6,.5,1) backwards}
 .acts{display:flex;gap:10px}.acts .btn{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
 </style>
 <dialog id="dlg" aria-labelledby="wish"><div class="split" aria-hidden="true"><svg class="l" id="hl"></svg><svg class="r" id="hr"></svg><svg id="cpic" viewBox="-34 -38 68 72"><use href="#para"/></svg></div>
-<div class="slip"><small id="yr"></small><p class="big" id="wish"></p></div>
+<div class="slip"><small>Твоят късмет</small><p class="big" id="wish"></p></div>
 <p class="big" id="won">Ти намери парата! Ти си късметлията.</p>
 <div class="acts"><button class="btn line" id="share">Сподели</button><button class="btn" id="ok">Подай нататък</button></div></dialog>
 
@@ -231,9 +230,8 @@ dialog[open] #cpic{animation:cn .9s .6s cubic-bezier(.3,1.6,.5,1) backwards}
 
 <script>{
 // Готовите късмети пълнят парчетата, за които няма написан.
-const W=["Личният ти лекар ще забрави как изглеждаш.","Някой на тази маса те обича повече, отколкото си признава.","Ще намериш пари в старо яке. После и в ново.","Куфарът ти няма да събере прах.","Ще те хвалят, и то не само преди да ти поискат услуга.","Каквото се развали вкъщи, ще се оправи от първия път.","Приятелите ще ти звънят и когато не се местят.","Осем часа сън на нощ. Да, наистина.","Ще започнеш хоби и няма да го зарежеш до февруари.","Добра новина идва оттам, откъдето не я чакаш.","Ще кажеш „да“ на нещо, което отлагаш от години.","Всички светофари ще са зелени.","Голямата печалба! Годината е твоя.","Ще имаш повече почивни дни, отколкото планове за тях.","Едно старо желание ще се сбъдне съвсем навреме.","Телефонът ти ще звъни само за хубаво.","Ще се смееш до сълзи поне веднъж седмично.","Ще спечелиш спор, без да кажеш и дума.","Морето те чака. И то за повече от уикенд.","Ще срещнеш човек, който ще ти промени годината.","Ще паркираш от първия опит. Цяла година.","Домът ти ще е пълен с гости, които помагат с чиниите.","Чорапите ти ще излизат от пералнята по двойки.","Батерията ти няма да пада под 20%. И твоята, и на телефона.","Ще получиш подарък, който наистина искаш.","Планината ще те види по-често от дивана.","Ще сготвиш нещо, за което ще ти искат рецептата.","Опашката, на която се наредиш, ще е най-бързата.","Някой ще ти върне пари, за които вече не се сещаш.","Ще научиш нещо ново и ще се хвалиш с право.","Понеделниците ще ти се струват като петъци.","Ще намериш точно това, което търсиш, на първото място.","Голяма любов или голяма ваканция. Може и двете.","Ще чуеш „гордея се с теб“ от важен човек.","Идея, която ти хрумне под душа, ще се окаже гениална.","Ще ти се отвори парашутът за всеки смел скок.","Ще изпратиш важното писмо и отговорът ще е „да“.","Доматите ти ще са сладки, а съседите още повече.","Ще пътуваш до място, което досега е само в списъка ти.","Здраве, смях и пълна маса. Целият комплект."];
+const W=["Личният ти лекар ще забрави как изглеждаш.","Някой на тази маса те обича повече, отколкото си признава.","Ще намериш пари в старо яке. После и в ново.","Куфарът ти няма да събере прах.","Ще те хвалят, и то не само преди да ти поискат услуга.","Каквото се развали вкъщи, ще се оправи от първия път.","Приятелите ще ти звънят и когато не се местят.","Осем часа сън на нощ. Да, наистина.","Ще започнеш хоби и няма да го зарежеш след седмица.","Добра новина идва оттам, откъдето не я чакаш.","Ще кажеш „да“ на нещо, което отлагаш от години.","Всички светофари ще са зелени.","Голямата печалба! Всичко ще ти върви.","Ще имаш повече почивни дни, отколкото планове за тях.","Едно старо желание ще се сбъдне съвсем навреме.","Телефонът ти ще звъни само за хубаво.","Ще се смееш до сълзи поне веднъж седмично.","Ще спечелиш спор, без да кажеш и дума.","Морето те чака. И то за повече от уикенд.","Ще срещнеш човек, който ще стане важен за теб.","Ще паркираш от първия опит. Винаги.","Домът ти ще е пълен с гости, които помагат с чиниите.","Чорапите ти ще излизат от пералнята по двойки.","Батерията ти няма да пада под 20%. И твоята, и на телефона.","Ще получиш подарък, който наистина искаш.","Планината ще те види по-често от дивана.","Ще сготвиш нещо, за което ще ти искат рецептата.","Опашката, на която се наредиш, ще е най-бързата.","Някой ще ти върне пари, за които вече не се сещаш.","Ще научиш нещо ново и ще се хвалиш с право.","Понеделниците ще ти се струват като петъци.","Ще намериш точно това, което търсиш, на първото място.","Голяма любов или голяма ваканция. Може и двете.","Ще чуеш „гордея се с теб“ от важен човек.","Идея, която ти хрумне под душа, ще се окаже гениална.","Ще ти се отвори парашутът за всеки смел скок.","Ще изпратиш важното писмо и отговорът ще е „да“.","Доматите ти ще са сладки, а съседите още повече.","Ще пътуваш до място, което досега е само в списъка ти.","Здраве, смях и пълна маса. Целият комплект."];
 const $=i=>document.getElementById(i),MIN=4,MAX=40;
-const now=new Date(),Y=now.getFullYear()+(now.getMonth()>5?1:0);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const clean=()=>S.own.map(s=>s.trim()).filter(Boolean);
 let S={n:22,own:[],coin:true,game:null,view:'write'};
@@ -272,7 +270,7 @@ const room=()=>S.n-clean().length;
 const stat=msg=>{const k=clean().length,r=S.n-k;
  $('sum0').innerHTML=`<span style="white-space:nowrap">${k} от ${S.n}</span> <small>${k===1?'късмет':'късмета'}</small>`;$('rev').disabled=!k;$('put').disabled=r<=0;
  $('slips').innerHTML=Array.from({length:Math.min(k,16)},(_,i)=>{const x=40+(i*67%160)+10,a=(i*37%50)-25,y=34+(i*13%26);return`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-13" y="0" width="28" height="66" fill="#d9bf98"/><rect x="-15" y="-2" width="28" height="66" fill="#fffdf5"/><path d="M-9 8h16M-9 16h11" stroke="#a50f1f" stroke-width="3"/></g>`}).join('');
- $('new').placeholder=r<=0?'Купичката е пълна':'Чака те година, пълна с хубави изненади';
+ $('new').placeholder=r<=0?'Купичката е пълна':'Чакат те много хубави изненади';
  $('stat').textContent=msg||(!k?'':r>1?`Има място за още ${r}.`:r===1?'Остава още едно място.':'Пълна е! За още късмети добави парчета.');
  $('dsub').textContent=k===1?'1 късмет в купичката':`${k} късмета в купичката`};
 const tilt=[-.8,.6,-.4,.9,-.6,.4];
@@ -315,7 +313,7 @@ const running=()=>S.game&&S.game.open.length&&S.game.open.length<S.game.n;
 $('bake').onclick=()=>{
  add();
  const n=S.n,w=mix([...mix(clean()).slice(0,n),...mix(W).slice(0,Math.max(0,n-clean().length))]);
- S.game={n,y:Y,w,coin:S.coin?Math.random()*n|0:-1,open:[]};S.view='play';save();film(n)};
+ S.game={n,w,coin:S.coin?Math.random()*n|0:-1,open:[]};S.view='play';save();film(n)};
 // Анимацията: месене, точене, късмети, навиване, печене
 let timer=0;
 const done=()=>{clearTimeout(timer);$('film').hidden=true;document.body.style.overflow='';show()};
@@ -330,7 +328,7 @@ $('back').onclick=()=>{S.view='play';save();show()};
 // Теглене
 // Споделяне: картичка с късмета, а където не може, текст
 const URL_='https://zhpenkov-vibe.github.io/banitsa-wish/';let shot=null,words='';
-const card=async(text,y,lucky)=>{shot=null;words=`Моят късмет от баницата за ${y}: ${text}${lucky?' И намерих парата!':''}`;const mine=words;
+const card=async(text,lucky)=>{shot=null;words=`Моят късмет от баницата: ${text}${lucky?' И намерих парата!':''}`;const mine=words;
  try{await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all(['900 90px "Sofia Sans Condensed"','600 44px "Sofia Sans"'].map(f=>document.fonts.load(f,'Късмет')))])}catch{}
  const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;
  x.fillStyle='#a50f1f';x.fillRect(0,0,1080,1350);
@@ -345,7 +343,7 @@ const card=async(text,y,lucky)=>{shot=null;words=`Моят късмет от б�
  const h=L.length*z*1.1+150,t=Math.min(660,1130-h);
  x.fillStyle='#5f0510';x.fillRect(100,t+12,880,h);x.fillStyle='#fffdf5';x.fillRect(100,t,880,h);
  x.textAlign='center';x.fillStyle='#3a0d10';L.forEach((l,i)=>x.fillText(l,540,t+110+z*.72+i*z*1.1));
- x.font='600 40px "Sofia Sans",sans-serif';x.fillStyle='#a50f1f';x.fillText(`Моят късмет за ${y}`,540,t+68);
+ x.font='600 40px "Sofia Sans",sans-serif';x.fillStyle='#a50f1f';x.fillText('Моят късмет',540,t+68);
  x.fillStyle='#ffc95c';x.font='900 54px "Sofia Sans Condensed",sans-serif';x.fillText(lucky?'И намерих парата!':'Късмети от баница',540,1222);
  c.toBlob(b=>{if(b&&mine===words)shot=new File([b],'kusmet.png',{type:'image/png'})},'image/png')};
 $('share').onclick=async()=>{
@@ -354,14 +352,14 @@ $('share').onclick=async()=>{
  try{const d=shot&&navigator.canShare?.({files:[shot]})?{files:[shot],text:words+' '+URL_}:{text:words,url:URL_};await navigator.share(d)}catch(e){if(e.name!=='AbortError')await copy()}};
 const draw=()=>{const G=S.game,n=G.n-G.open.length;
  for(const b of $('tray').querySelectorAll('[data-i]')){const i=+b.dataset.i,g=G.open.includes(i);b.setAttribute('class',g?'gone':'');b.setAttribute('aria-label',`Парче ${i+1}${g?', изядено':''}`)}
- $('left').textContent=n===0?`Тавата е празна. Честита ${G.y}!`:n===1?'Остана последното парче':`Остават ${n} парчета`;$('any').hidden=!n;
+ $('left').textContent=n===0?'Тавата е празна. Да ви се сбъднат!':n===1?'Остана последното парче':`Остават ${n} парчета`;$('any').hidden=!n;
  $('cs').textContent=!(G.coin>=0)?'':G.open.includes(G.coin)?'Парата вече е намерена.':'Парата още е вътре.'};
 const pick=i=>{const G=S.game;if(!G.open.includes(i)){G.open.push(i);save();draw()}
- $('yr').textContent=`Късметът ти за ${G.y}`;$('wish').textContent=G.w[i];$('wish').className=G.w[i].length>70?'big long':'big';
+ $('wish').textContent=G.w[i];$('wish').className=G.w[i].length>70?'big long':'big';
  const h=$('tray').querySelector(`[data-i="${i}"] .hole`),b=h.getBBox(),z=Math.max(b.width,b.height)+6;
  for(const s of['hl','hr']){$(s).setAttribute('viewBox',`${b.x+b.width/2-z/2} ${b.y+b.height/2-z/2} ${z} ${z}`);$(s).innerHTML=`<g clip-path="url(#tray${i})"><use href="#b"/></g><path d="${h.getAttribute('d')}" fill="none" stroke="#7a3c10" stroke-width="2"/>`}
  const lucky=G.coin===i;$('won').hidden=!lucky;$('cpic').style.display=lucky?'':'none';
- $('share').textContent='Сподели';card($('wish').textContent,G.y,lucky);
+ $('share').textContent='Сподели';card($('wish').textContent,lucky);
  if(!$('dlg').open)$('dlg').showModal()};
 $('tray').onclick=e=>{const b=e.target.closest('[data-i]');if(b)pick(+b.dataset.i)};
 $('tray').onkeydown=e=>{const b=e.target.closest('[data-i]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+b.dataset.i)}};
