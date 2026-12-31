@@ -62,7 +62,7 @@ button,input{font:inherit;color:inherit}
 <main id="write">
 <section class="hero wrap"><h1>Късмети от баница</h1><p class="sub">Напиши късмети, изпечи баницата и теглете парче по парче от един телефон.</p>
 <div class="show"><div><p class="big" style="font-size:30px">Всяко парче крие късмет</p><p style="margin:10px 0 0">Ти ги пишеш, ние ги разбъркваме. Никой не знае кое на кого ще се падне.</p></div>
-<div class="pic"><div class="tray" id="prev" aria-hidden="true"></div><div class="tag">Ще паркираш от първия опит. Цяла година.</div></div>
+<div class="pic"><div class="tray" id="prev" aria-hidden="true"></div><div class="tag" id="tag">Ще паркираш от първия опит. Цяла година.</div></div>
 <div><label class="cap" for="n">На колко парчета да е?</label>
 <div class="step"><button id="less" aria-label="Едно парче по-малко">−</button><input id="n" type="number" inputmode="numeric" min="4" max="40"><button id="more" aria-label="Едно парче повече">+</button></div>
 <p id="nmsg" role="status"></p>
@@ -298,7 +298,12 @@ const fly=v=>{if(calmly.matches||!document.body.animate)return;
   $('bowl').animate([{transform:'none'},{transform:'scale(1.07,.93)'},{transform:'none'}],260)}};
 const setN=v=>{const k=Math.min(MAX,clean().length),w=Math.round(v)||S.n;S.n=Math.min(MAX,Math.max(MIN,k,w));$('n').value=S.n;
  $('nmsg').textContent=w<k?`Вече имаш ${k} късмета, затова парчетата не може да са по-малко.`:'';paint($('prev'),S.n);stat();save()};
-$('less').onclick=()=>setN(S.n-1);$('more').onclick=()=>setN(S.n+1);$('n').onchange=()=>setN(+$('n').value);
+$('less').onclick=()=>setN(S.n-1);$('more').onclick=()=>setN(S.n+1);// Примерният късмет на началния екран се сменя на всяка минута
+const TAGS=mix(W.filter(t=>t.length<=48));let ti=0;
+const turn=()=>{$('tag').textContent=TAGS[ti++%TAGS.length]};turn();
+setInterval(()=>{if(calmly.matches||!$('tag').animate)return turn();
+ $('tag').animate([{transform:'rotate(7deg)'},{transform:'rotate(7deg) rotateX(90deg)'}],220).onfinish=()=>{turn();$('tag').animate([{transform:'rotate(7deg) rotateX(-90deg)'},{transform:'rotate(7deg)'}],260)}},60000);
+$('n').onchange=()=>setN(+$('n').value);
 $('go').onclick=()=>{$('new').focus({preventScroll:true});$('kit').scrollIntoView({behavior:calmly.matches?'auto':'smooth'})};
 $('coin').onchange=()=>{S.coin=$('coin').checked;save()};
 const add=()=>{const all=$('new').value.split('\n').map(t=>t.trim().slice(0,120)).filter(Boolean),v=all.slice(0,Math.max(0,room())),rest=all.slice(v.length);
